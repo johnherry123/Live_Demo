@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ailive.local/contracts/db/size-rules.schema.json",
+  "title": "products_sku.size_rules_json",
+  "description": "Ma trận size_chart_rules cho tra cứu xác định (FR-S4.2). Thuật toán: với mỗi rule so khớp chiều cao + cân nặng; nếu 2 chiều ra 2 size khác nhau áp dụng tie_break theo size_order.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["size_order", "tie_break", "rules"],
+  "properties": {
+    "size_order": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
+    "tie_break": { "enum": ["LARGER_SIZE", "SMALLER_SIZE"] },
+    "rules": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["size", "height_cm", "weight_kg"],
+        "properties": {
+          "size": { "type": "string", "minLength": 1 },
+          "height_cm": { "$ref": "#/$defs/Range" },
+          "weight_kg": { "$ref": "#/$defs/Range" }
+        }
+      }
+    },
+    "chart": {
+      "type": "object",
+      "description": "Bảng hiển thị trên sân khấu (Layer 2) khi show_size_chart = true.",
+      "additionalProperties": false,
+      "required": ["headers", "rows"],
+      "properties": {
+        "title": { "type": ["string", "null"] },
+        "headers": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "rows": { "type": "array", "items": { "type": "array", "items": { "type": "string" } } }
+      }
+    }
+  },
+  "$defs": {
+    "Range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "min": { "type": "number", "minimum": 0 },
+        "max": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

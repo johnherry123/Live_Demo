@@ -1,0 +1,85 @@
+{
+  "manifest_version": "1.0",
+  "avatar_id": "av_shop01_studio_v3",
+  "bound_shop_id": "shopee_vn_882910",
+  "face_hash": "3b7e72f1c5a94d0e8a6b1f2d9c4e5a7b0d8c6f1e2a3b4c5d6e7f8091a2b3c4d5",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 25,
+  "compositing_mode": "RGBA_ALPHA_LAYER",
+  "frame_encoding": "RGBA8_RAW",
+  "supported_engines": [
+    "musetalk_v15_fp16",
+    "ditto_trt",
+    "ultralight_onnx"
+  ],
+  "states": {
+    "IDLE_LISTENING": {
+      "frames_bin": "frames/idle_rgba.bin",
+      "frame_count": 500,
+      "loop_mode": "PING_PONG",
+      "crossfade_frames": 5,
+      "bboxes_npy": "latents/idle_bboxes.npy",
+      "feather_masks_npy": "latents/idle_feather.npy",
+      "vae_latents": "latents/idle_musetalk.safetensors",
+      "motion_npz": "latents/idle_ditto_motion.npz"
+    },
+    "SPEAKING_NORMAL": {
+      "frames_bin": "frames/speak_rgba.bin",
+      "frame_count": 625,
+      "loop_mode": "PING_PONG",
+      "crossfade_frames": 5,
+      "bboxes_npy": "latents/speak_bboxes.npy",
+      "feather_masks_npy": "latents/speak_feather.npy",
+      "vae_latents": "latents/speak_musetalk.safetensors",
+      "motion_npz": "latents/speak_ditto_motion.npz"
+    },
+    "POINTING_CTA": {
+      "frames_bin": "frames/cta_rgba.bin",
+      "frame_count": 375,
+      "loop_mode": "PING_PONG",
+      "crossfade_frames": 5,
+      "bboxes_npy": "latents/cta_bboxes.npy",
+      "feather_masks_npy": "latents/cta_feather.npy",
+      "vae_latents": "latents/cta_musetalk.safetensors",
+      "motion_npz": "latents/cta_ditto_motion.npz"
+    }
+  },
+  "voice_profile": {
+    "engine": "vieneu_tts_v3_onnx",
+    "reference_wav": "voice/owner_clone_24k.wav",
+    "speed_ratio": 1.05
+  },
+  "facemesh_gate": {
+    "passed": true,
+    "frames_checked": 1500,
+    "frames_rejected": 0,
+    "max_abs_yaw_deg": 6.4,
+    "max_abs_pitch_deg": 5.1
+  },
+  "matting_model": "birefnet",
+  "created_at_ms": 1797902000000,
+  "integrity": {
+    "algorithm": "sha256",
+    "files": {
+      "frames/idle_rgba.bin": "86c96892891ee41f8b505645185321d298040c83cbd1ff9c320e068503740106",
+      "latents/idle_bboxes.npy": "527276d64be3285dd0ec96af7a55a71bcc9a9adb89aed82b5f8ffde18e0ceb15",
+      "latents/idle_feather.npy": "018af324b1895d2b341e4f56f37ce3e758491d19dae4ccf2c775bc0fa6fcbbd7",
+      "latents/idle_musetalk.safetensors": "75a216f24aaeab4218fcdd09aab6f9359ef7615dd6c0efdea6a571555ab21988",
+      "latents/idle_ditto_motion.npz": "6edf91784c1ab7d4c131efa4b2c8b6e2b2cb4781164f1b989e8f3c3e410f5e59",
+      "frames/speak_rgba.bin": "c59bbb7f7dcf0d39f8d606cb6609b42089e5c147f45fda35ed3dd022e1a66113",
+      "latents/speak_bboxes.npy": "b906b3c1cde879afa8fd8029f25e4d3850cc32c37080647cc5f1e163072af5d3",
+      "latents/speak_feather.npy": "f5a07766ce3bb461808fa567dc3f8ad446aac3d44f1ab76f74099bb8cba08c68",
+      "latents/speak_musetalk.safetensors": "6bab508f023e61bcd6148c96c8c5b93ea8d523607de501a4a913678d4efbfae7",
+      "latents/speak_ditto_motion.npz": "5d59750ce4523957f5d6cc26ff652d69a050d3e31a571470a0c8f23d6871425d",
+      "frames/cta_rgba.bin": "90cd00baf49eee4420e1c62656116c3daca0d9b87658c3b79a0a31d21f002e12",
+      "latents/cta_bboxes.npy": "b22a509675fa6be7f1c085d4ed1a3f44a4f74c38cacac9dc6a618f3c23816268",
+      "latents/cta_feather.npy": "6e8092cee9eb1a1ce33d3f18aed66183a2d52fa6e4eb5d395637c548085ad821",
+      "latents/cta_musetalk.safetensors": "bd685f39a5d0f21655006e87483944a4a16ea476a4665c7d422769f4fe36101e",
+      "latents/cta_ditto_motion.npz": "6bbe02e590f454a7e6c9ea9d9f9a4c62a62e12b4e30a08ab35035726a5f17ff6",
+      "voice/owner_clone_24k.wav": "0d4d13b041c58c555541ab779f893d0016efd461c9f10202fc79c2d54c6c06d5"
+    }
+  }
+}

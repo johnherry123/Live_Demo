@@ -1,0 +1,11 @@
+{
+  "source_frames": 200,
+  "fps": 25,
+  "pingpong_frames": 398,
+  "pingpong_seconds": 15.92,
+  "max_product_pixel_drift_in_source_video": 237,
+  "product_pixels_locked_each_frame": 54314,
+  "loop_seam_mean_abs_diff_last_vs_first": 3.2035751028806585,
+  "frames_dir": "assets\\video\\_synthetic_test\\idle\\frames",
+  "preview_mp4": "assets\\video\\_synthetic_test\\idle\\idle_listening_pingpong_25fps.mp4"
+}

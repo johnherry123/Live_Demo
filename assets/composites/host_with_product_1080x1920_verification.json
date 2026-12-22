@@ -1,0 +1,14 @@
+{
+  "locked_product_pixels": 54314,
+  "locked_pixels_differing_from_packshot": 0,
+  "locked_pixels_identical": true,
+  "locked_region_sha256": "76b73b8290e364e668a2b0894594c5122f977d6d1c597fa38ed4878a96e66efe",
+  "pixels_changed_vs_base": 99254,
+  "changed_bbox_xyxy": [
+    571,
+    1475,
+    1079,
+    1903
+  ],
+  "changed_pixels_outside_effect_zone": 0
+}

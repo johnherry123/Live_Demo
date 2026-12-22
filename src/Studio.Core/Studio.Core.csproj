@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>Studio.App</RootNamespace>
+    <AssemblyName>Studio.Core</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\shared\contracts\dotnet\Studio.Contracts\Studio.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Brain\Prompts\sales_brain.system.v1.txt" LogicalName="prompts/sales_brain.system.v1.txt" />
+  </ItemGroup>
+
+</Project>

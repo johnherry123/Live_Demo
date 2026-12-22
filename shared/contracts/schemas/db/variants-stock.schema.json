@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ailive.local/contracts/db/variants-stock.schema.json",
+  "title": "products_sku.variants_stock_json",
+  "description": "Tồn kho từng biến thể Màu/Size, đồng bộ từ gói tin Shopee bắt qua CDP.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["synced_at_ms", "variants"],
+  "properties": {
+    "synced_at_ms": { "type": "integer", "minimum": 0 },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["model_id", "stock"],
+        "properties": {
+          "model_id": { "type": "integer", "description": "Shopee model_id của biến thể." },
+          "color": { "type": ["string", "null"] },
+          "size": { "type": ["string", "null"], "description": "Nhãn size chuẩn hoá, khớp size_rules_json.rules[].size." },
+          "stock": { "type": "integer", "minimum": 0 },
+          "price_vnd": { "type": ["integer", "null"], "minimum": 0, "description": "Giá riêng của biến thể; null = dùng products_sku.live_price." }
+        }
+      }
+    }
+  }
+}

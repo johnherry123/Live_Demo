@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ailive.local/contracts/db/broll-map.schema.json",
+  "title": "products_sku.broll_map_json",
+  "description": "Ánh xạ khoá B-Roll (LLM trả về broll_asset_key) -> tệp media cận cảnh.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entries"],
+  "properties": {
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "media_path", "media_type"],
+        "properties": {
+          "key": { "type": "string", "pattern": "^[a-z0-9_]{1,64}$" },
+          "color": { "type": ["string", "null"] },
+          "media_path": { "type": "string", "minLength": 1 },
+          "media_type": { "enum": ["VIDEO", "IMAGE"] }
+        }
+      }
+    }
+  }
+}

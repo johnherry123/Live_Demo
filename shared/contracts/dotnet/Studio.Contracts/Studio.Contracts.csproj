@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Studio.Contracts</RootNamespace>
+    <AssemblyName>Studio.Contracts</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />
+  </ItemGroup>
+
+  <!-- SQL migrations nhúng thẳng vào assembly: nguồn sự thật duy nhất nằm ở /shared/contracts/sqlite/migrations -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\sqlite\migrations\*.sql" LogicalName="migrations/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

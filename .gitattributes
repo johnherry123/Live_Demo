@@ -1,0 +1,7 @@
+# Hash/line-ending ổn định giữa Windows & Linux: checksum migration đã chuẩn hoá CRLF->LF,
+# nhưng vẫn ép LF để diff gọn và fixtures golden không đổi.
+*.sql    text eol=lf
+*.json   text eol=lf
+*.py     text eol=lf
+*.cs     text eol=lf
+*.md     text eol=lf

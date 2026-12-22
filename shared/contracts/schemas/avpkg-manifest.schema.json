@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ailive.local/contracts/avpkg-manifest.schema.json",
+  "title": "AvatarPackageManifest",
+  "description": "Hợp đồng cho <pkg>.avpkg/manifest.json (SRS v3.0 §6.2). Gói được khoá cứng với 1 gian hàng (bound_shop_id == shop_profiles.shopee_uid).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifest_version", "avatar_id", "bound_shop_id", "face_hash", "resolution", "fps",
+               "compositing_mode", "frame_encoding", "supported_engines", "states", "voice_profile", "integrity"],
+  "properties": {
+    "manifest_version": { "const": "1.0" },
+    "avatar_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$" },
+    "bound_shop_id": { "type": "string", "pattern": "^shopee_vn_[0-9]+$" },
+    "face_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "sha256 của embedding/ảnh khuôn mặt chuẩn hoá; UNIQUE toàn hệ thống (1-Shop-1-Avatar)." },
+    "resolution": { "type": "array", "prefixItems": [{ "const": 1080 }, { "const": 1920 }], "items": false, "minItems": 2, "maxItems": 2 },
+    "fps": { "const": 25 },
+    "compositing_mode": { "const": "RGBA_ALPHA_LAYER" },
+    "frame_encoding": { "const": "RGBA8_RAW", "description": "frames_bin = chuỗi frame RGBA 8-bit không nén, w*h*4 byte/frame, row-major, không padding." },
+    "supported_engines": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "$ref": "#/$defs/EngineType" }
+    },
+    "states": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["IDLE_LISTENING", "SPEAKING_NORMAL"],
+      "properties": {
+        "IDLE_LISTENING": { "$ref": "#/$defs/StateClip" },
+        "SPEAKING_NORMAL": { "$ref": "#/$defs/StateClip" },
+        "POINTING_CTA": { "$ref": "#/$defs/StateClip" }
+      }
+    },
+    "voice_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["engine", "reference_wav", "speed_ratio"],
+      "properties": {
+        "engine": { "const": "vieneu_tts_v3_onnx" },
+        "reference_wav": { "type": "string", "minLength": 1 },
+        "speed_ratio": { "type": "number", "minimum": 0.8, "maximum": 1.3 }
+      }
+    },
+    "facemesh_gate": {
+      "type": "object",
+      "description": "Báo cáo cổng kiểm định FR-S1.3.1 (ghi bởi packer).",
+      "additionalProperties": false,
+      "required": ["passed", "frames_checked", "frames_rejected", "max_abs_yaw_deg", "max_abs_pitch_deg"],
+      "properties": {
+        "passed": { "type": "boolean" },
+        "frames_checked": { "type": "integer", "minimum": 1 },
+        "frames_rejected": { "type": "integer", "minimum": 0 },
+        "max_abs_yaw_deg": { "type": "number", "minimum": 0 },
+        "max_abs_pitch_deg": { "type": "number", "minimum": 0 }
+      }
+    },
+    "matting_model": { "enum": ["birefnet", "matanyone2"] },
+    "created_at_ms": { "type": "integer", "minimum": 0 },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "files"],
+      "properties": {
+        "algorithm": { "const": "sha256" },
+        "files": {
+          "type": "object", "minProperties": 1,
+          "description": "Đường dẫn tương đối (dùng '/') -> sha256 hex của từng tệp trong gói.",
+          "propertyNames": { "pattern": "^(?!/)(?!.*\\.\\.)[^\\\\:]+$" },
+          "additionalProperties": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "EngineType": { "enum": ["musetalk_v15_fp16", "ditto_trt", "ultralight_onnx"] },
+    "RelativePath": { "type": "string", "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\.\\.)[^\\\\]+$" },
+    "StateClip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frames_bin", "frame_count", "loop_mode", "bboxes_npy"],
+      "properties": {
+        "frames_bin": { "$ref": "#/$defs/RelativePath" },
+        "frame_count": { "type": "integer", "minimum": 50, "description": "Tối thiểu 2 giây ở 25 FPS." },
+        "loop_mode": { "enum": ["PING_PONG", "FORWARD"] },
+        "crossfade_frames": { "type": "integer", "minimum": 0, "maximum": 25, "description": "Số frame biên hoà trộn optical-flow (SRS: 5)." },
+        "bboxes_npy": { "$ref": "#/$defs/RelativePath" },
+        "feather_masks_npy": { "$ref": "#/$defs/RelativePath" },
+        "vae_latents": { "$ref": "#/$defs/RelativePath", "description": "safetensors latent cho MuseTalk 1.5; bắt buộc khi supported_engines chứa musetalk_v15_fp16." },
+        "motion_npz": { "$ref": "#/$defs/RelativePath", "description": "Điểm mốc chuyển động cho Ditto; bắt buộc khi supported_engines chứa ditto_trt." }
+      }
+    }
+  }
+}

@@ -2,12 +2,11 @@
 __pycache__/
 *.egg-info/
 .pytest_cache/
-bin/
-obj/
-.vs/
-*.user
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
 *.db
 *.db-wal
 *.db-shm
-*.avpkg/
-/artifacts/
+services/stream-server/data/

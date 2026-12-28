@@ -1,0 +1,15 @@
+.git/
+.venv/
+.pytest_cache/
+**/__pycache__/
+**/*.pyc
+**/*.egg-info/
+apps/web/node_modules/
+apps/web/.next/
+apps/web/out/
+services/stream-server/data/
+**/*.db
+**/*.db-wal
+**/*.db-shm
+*.log
+*.tmp

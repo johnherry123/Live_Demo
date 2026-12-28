@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Bystream Shopee Bridge</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+<header>
+  <div class="logo">B</div>
+  <div>
+    <h1>Bystream Shopee Bridge</h1>
+    <p>Đọc bình luận thật · Tự trả lời · Tự ghim · RTMP 1-Click</p>
+  </div>
+</header>
+
+<section>
+  <h2>1. Kết nối VPS</h2>
+  <label>Địa chỉ VPS <input id="serverUrl" placeholder="https://fuckmcn.click" /></label>
+  <label>Bridge Token <input id="token" type="password" placeholder="Dán từ trang Kết nối → Cầu nối Shopee" /></label>
+  <button id="connect" class="primary">Kết nối &amp; tải danh sách luồng</button>
+  <label>Luồng live nhận bình luận <select id="streamId"></select></label>
+  <div id="connMsg" class="msg"></div>
+</section>
+
+<section>
+  <h2>2. Khoanh vùng trên trang Shopee Live</h2>
+  <p class="hint">Mở trang phòng live Shopee (Creator / Seller), rồi bấm từng nút và click vào đúng vị trí trên trang.</p>
+  <div class="grid">
+    <button data-pick="row">Chọn dòng bình luận <span id="ok-row"></span></button>
+    <button data-pick="chatInput">Chọn ô chat <span id="ok-chatInput"></span></button>
+    <button data-pick="chatSend">Chọn nút Gửi <span id="ok-chatSend"></span></button>
+    <button data-pick="productRow">Chọn dòng sản phẩm <span id="ok-productRow"></span></button>
+    <button data-pick="pinBtn">Chọn nút Ghim <span id="ok-pinBtn"></span></button>
+    <button id="testFind">Kiểm tra tìm thấy</button>
+  </div>
+  <div id="findMsg" class="msg"></div>
+</section>
+
+<section>
+  <h2>3. Chạy</h2>
+  <label class="row"><input type="checkbox" id="enabled" /> <b>Bật cầu nối</b> (đọc bình luận + thực thi chat/ghim)</label>
+  <div id="stats" class="stats">Chưa chạy</div>
+</section>
+
+<section>
+  <h2>4. RTMP + Stream Key 1-Click</h2>
+  <div id="detected" class="msg">Chưa bắt được RTMP. Mở trang "Bắt đầu phát / Stream key" của Shopee Live để tự bắt, hoặc dán tay bên dưới.</div>
+  <label>RTMP URL <input id="rtmpUrl" placeholder="rtmp://..." /></label>
+  <label>Stream Key <input id="rtmpKey" type="password" /></label>
+  <label class="row"><input type="checkbox" id="startNow" /> Bắt đầu phát lên Shopee ngay (tắt Dry-Run)</label>
+  <button id="pushRtmp" class="primary">Đẩy sang VPS</button>
+  <div id="rtmpMsg" class="msg"></div>
+</section>
+
+<script src="popup.js"></script>
+</body>
+</html>

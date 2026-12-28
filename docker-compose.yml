@@ -1,0 +1,27 @@
+services:
+  stream-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    ports:
+      - "8000:8000"
+    volumes:
+      - bystream_data:/workspace/data
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      args:
+        BACKEND_INTERNAL_URL: http://stream-server:8000
+    environment:
+      - BACKEND_INTERNAL_URL=http://stream-server:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - stream-server
+    restart: unless-stopped
+
+volumes:
+  bystream_data:

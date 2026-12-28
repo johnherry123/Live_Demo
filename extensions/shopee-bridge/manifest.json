@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Bystream Shopee Bridge",
+  "version": "1.0.0",
+  "description": "Cầu nối Shopee Live ↔ Bystream Center: đọc bình luận thật, tự gõ chat trả lời, tự bấm Ghim sản phẩm và lấy RTMP + Stream Key 1-Click.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "activeTab"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Bystream Shopee Bridge" },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.shopee.vn/*", "*://*.shopee.sg/*", "*://*.shopee.com.my/*", "*://*.shopee.co.th/*",
+        "*://*.shopee.co.id/*", "*://*.shopee.ph/*", "*://*.shopee.tw/*", "*://*.shopee.com.br/*", "*://*.shopee.com/*"
+      ],
+      "js": ["core.js", "hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://*.shopee.vn/*", "*://*.shopee.sg/*", "*://*.shopee.com.my/*", "*://*.shopee.co.th/*",
+        "*://*.shopee.co.id/*", "*://*.shopee.ph/*", "*://*.shopee.tw/*", "*://*.shopee.com.br/*", "*://*.shopee.com/*"
+      ],
+      "js": ["core.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

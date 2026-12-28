@@ -1,0 +1,31 @@
+services:
+  stream-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    environment:
+      - BYSTREAM_AUTH_USER=${BYSTREAM_AUTH_USER:-admin}
+      - BYSTREAM_AUTH_PASS=${BYSTREAM_AUTH_PASS:-}
+      - BYSTREAM_AUTH_SECRET=${BYSTREAM_AUTH_SECRET:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - bystream_data:/workspace/data
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      args:
+        BACKEND_INTERNAL_URL: http://stream-server:8000
+    environment:
+      - BACKEND_INTERNAL_URL=http://stream-server:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - stream-server
+    restart: unless-stopped
+
+volumes:
+  bystream_data:

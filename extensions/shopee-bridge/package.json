@@ -1,0 +1,12 @@
+{
+  "name": "bystream-shopee-bridge-tests",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test tests/core.test.js tests/content.e2e.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0"
+  }
+}
+

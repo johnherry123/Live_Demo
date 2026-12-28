@@ -1,0 +1,20 @@
+Bystream Shopee Bridge — Chrome Extension (Windows & macOS)
+
+CÀI ĐẶT (1 lần)
+1. Giải nén file zip này ra 1 thư mục cố định (đừng xoá thư mục sau khi cài).
+2. Mở Chrome → gõ chrome://extensions → bật "Chế độ nhà phát triển" (Developer mode).
+3. Bấm "Tải tiện ích đã giải nén" (Load unpacked) → chọn thư mục vừa giải nén.
+4. Ghim biểu tượng extension lên thanh công cụ.
+
+SỬ DỤNG
+1. Trên web Bystream Center → trang "Kết nối" → mục "Cầu nối Shopee": copy Bridge Token.
+2. Mở popup extension: dán địa chỉ VPS + Token → "Kết nối & tải danh sách luồng" → chọn luồng.
+3. Mở tab phòng Shopee Live (Creator/Seller Centre) → trong popup bấm lần lượt:
+   "Chọn dòng bình luận" (cần đang có ≥3 bình luận trên màn hình), "Chọn ô chat",
+   "Chọn dòng sản phẩm", (nếu cần) "Chọn nút Gửi" / "Chọn nút Ghim" → bấm "Kiểm tra tìm thấy".
+4. Bật "Bật cầu nối". Từ lúc này bình luận mới được gửi về VPS, AI trả lời sẽ tự gõ vào ô chat và tự ghim sản phẩm.
+5. RTMP 1-Click: mở trang lấy Stream Key của Shopee Live → popup sẽ tự bắt RTMP/Key (hoặc dán tay) → "Đẩy sang VPS".
+
+AN TOÀN
+- Extension chỉ chạy trên các domain shopee.* ; Token chỉ lưu trong trình duyệt của bạn.
+- Chat tự động giãn cách ≥ 6 giây, ghim ≥ 8 giây, mỗi khách tối đa 1 câu trả lời / 30 giây; bình luận thường (P2) không bị spam trả lời.

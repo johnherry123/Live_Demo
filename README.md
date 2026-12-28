@@ -1,50 +1,30 @@
-# Next-Gen Zero-OBS AI Live Commerce — Shopee VN (macOS + Windows)
+# Bystream Center — Web App + Server 24/7 Livestream Studio
 
-Monorepo Dual-Process bám sát kiến trúc `SRS_v3_AI_Live_Commerce_Shopee.docx`, chạy bản địa (native) trên cả **macOS (Apple Silicon / Intel)** và **Windows (NVIDIA NVENC / CPU)**. Tài liệu chi tiết: [ARCHITECTURE.md](docs/ARCHITECTURE.md), [SELF_AUDIT_REPORT.md](docs/SELF_AUDIT_REPORT.md), [HARDWARE_BENCHMARK_REPORT.md](docs/HARDWARE_BENCHMARK_REPORT.md).
+Kiến trúc **Web Dashboard (Next.js App Router)** + **Streaming Server (Python FastAPI + PyAV/FFmpeg 24/7)** mô phỏng trực tiếp mô hình điều phối `center.bystream.io/luong-live`. Tắt trình duyệt hoặc tắt máy tính cá nhân, luồng phát trên Server/VPS vẫn chạy liên tục 24/7.
 
-| Tiến trình | Thư mục | Công nghệ đa nền tảng |
-|---|---|---|
-| A — Control Studio & Shopee Bridge | `src/Studio.App` + `src/Studio.Core` | .NET 8 + Avalonia UI 11 (`net8.0`) + Chrome/Edge CDP WebSocket (`ChromiumCdpSession`) + `Microsoft.Data.Sqlite` |
-| B — Local AI & Broadcast Engine | `src/Broadcast.Engine` | Python 3.11 + ONNX Runtime (`TensorRT` / `CUDA` / `CoreML` / `CPU`) + PyAV/FFmpeg (`h264_nvenc` / `h264_videotoolbox` / `libx264`) |
-| Hợp đồng dùng chung | `shared/contracts` | SQLite migrations, JSON Schema 2020-12, C# (`Studio.Contracts`), Python (`avlive_contracts`) |
+## 4 Phân hệ Chính
 
-## Trạng thái Triển khai
+1. **`/luong-live` — Điều phối Luồng live**: Tạo và chạy nhiều luồng live 24/7 cùng lúc, cấu hình đa đích RTMP (**Shopee, TikTok Shop, Facebook, YouTube**), chế độ Chạy thử (Dry-Run) an toàn, tự động lên/xuống sóng theo khung giờ VN, xem Monitor 9:16 trực tiếp từ Server (`25 FPS`).
+2. **`/studio` — Studio & Máy cắt cảnh**: Quản lý nhiều cảnh quay (`CẢNH 1 / 2 / 3`), **tách phông xanh & thay Background**, chèn **Banner xuyên suốt chọn 4 góc hiển thị**, phát **Video TVC Promo** xen kẽ, và bảng quy tắc **Video Reply 0ms / AI Voice (`edge-tts`)**.
+3. **`/san-pham` — AI Product Engine**: Thêm/xoá sản phẩm, cập nhật tồn kho biến thể ngay trong lúc đang live, **Ghim lên Live 1-Click**, bảng Size chiều cao/cân nặng & gợi ý màu thay thế khi hết hàng, tự sinh 5 kịch bản sạch từ cấm.
+4. **`/ket-noi` — Kết nối Đa sàn & Hộp Bình luận Hợp nhất**: Quản lý đa gian hàng + Proxy, gom bình luận đa sàn, lọc **Guardrails** (chặn Prompt Injection, SĐT, Zalo, chuyển khoản ngoài sàn) và thống kê doanh thu/đơn hàng.
 
-- [x] **Pha 1** — Monorepo, SQLite migrations (`0001`–`0003`), toàn bộ Data Contracts C#/Python
-- [x] **Pha 2** — `Broadcast.Engine`: `MonotonicFramePacer` 25 FPS, `DualAudioQueue`, `FiveLayerCompositor`, `FFmpegNvencPusher` (NVENC / Apple VideoToolbox / fallback `libx264`), Preview SHM (Windows kernel `mmap` & macOS/POSIX file-backed `mmap`), `ModelManager` SHA-256 & Warm-up, `OnnxNeuralLipRenderer`
-- [x] **Pha 3** — `ShopeeCdpBridge` + `ChromiumCdpSession` (Chrome/Edge CDP WebSocket thụ động, cô lập `--user-data-dir` & Proxy Auth cho từng shop trên cả macOS/Windows, `ActionThrottle`, `DomPruner` 10 phút)
-- [x] **Pha 4** — `SalesBrainService` (`DeterministicSizeLookup`, `CommentTriageBatcher`, `GeminiLlmClient`, `SafetyGuardrailValidator`, `LiveRoomCoordinator`, `VietnameseSpeechNormalizer`)
-- [x] **Giao diện Studio Đa Nền Tảng (Avalonia UI 11)** — `MainWindow` 3 không gian: `AvatarStudioView` (Wizard 4 bước + ghép packshot khoá pixel), `LiveRoomView` (3 cột, Pre-cache Filler, xoay biến thể, Dry-Run cục bộ, Whisper & Cướp Mic), `MultiShopView` (đa shop, `ProxyProber` TCP/SOCKS5, lịch 24/7, biểu đồ SKU)
-
-## Khởi chạy & Kiểm thử
-
-### Windows (PowerShell)
+## Chạy cục bộ (Windows / macOS / Linux)
 
 ```powershell
-# 1. Mở ứng dụng Desktop Studio (Avalonia)
-dotnet run --project src/Studio.App -c Release
-
-# 2. Kiểm định Build Release (.NET 8) & Toàn bộ Unit/Integration Tests
-dotnet build AiLiveCommerce.sln -c Release /warnaserror
-dotnet test tests/Studio.Contracts.Tests -c Release --no-build
-dotnet test tests/Studio.App.Tests -c Release --no-build
-
-# 3. Kiểm định chéo đa ngôn ngữ & Engine Python
-.\.venv\Scripts\python tests\verify_all.py
-$env:PYTHONPATH="shared\contracts\python;src\Broadcast.Engine"
-.\.venv\Scripts\python -m pytest shared\contracts\python\tests src\Broadcast.Engine\tests -q
+# Windows:
+.\start_dev.ps1
 ```
 
-### macOS (Apple Silicon / Intel)
+```bash
+# macOS / Linux:
+chmod +x start_dev.sh && ./start_dev.sh
+```
+
+Mở trình duyệt vào `http://localhost:3000/luong-live`.
+
+## Triển khai VPS 24/7 bằng Docker
 
 ```bash
-# Yêu cầu: .NET 8 SDK, Python 3.11, FFmpeg (brew install ffmpeg), Google Chrome / Edge
-python3.11 -m venv .venv
-source .venv/bin/activate
-pip install -e shared/contracts/python -e src/Broadcast.Engine
-
-# Chạy trực tiếp hoặc đóng gói thành ZeroOBSLiveStudio.app
-dotnet run --project src/Studio.App -c Release
-./tools/package_macos_app.sh --rid osx-arm64
-open dist/macos/ZeroOBSLiveStudio.app
+docker compose up -d --build
 ```
